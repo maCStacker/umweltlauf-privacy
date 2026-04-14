@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umweltlauf Trainer — Datenschutzerklärung / Privacy Policy</title>
+<style>
+  :root {
+    --bg: #0f1a15;
+    --surface: #18261f;
+    --text: #e4efe8;
+    --muted: #94a69b;
+    --accent: #1D9E75;
+    --accent-soft: rgba(29, 158, 117, 0.15);
+    --border: #24382e;
+    --green: #4ade80;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 0;
+  }
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .header-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--accent-soft);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+  .logo-text {
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .lang-switch {
+    display: flex;
+    gap: 4px;
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 4px;
+  }
+  .lang-switch button {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .lang-switch button.active {
+    background: var(--accent);
+    color: #0f1a15;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+  .hidden { display: none; }
+  h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  h2 {
+    font-size: 22px;
+    margin-top: 40px;
+    margin-bottom: 16px;
+    color: var(--accent);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 17px;
+    margin-top: 22px;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+  p, ul, ol { margin-bottom: 14px; color: var(--text); }
+  ul, ol { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 32px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 16px 0;
+  }
+  .card-highlight {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 16px 0;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 6px;
+    margin-bottom: 4px;
+  }
+  .badge-green {
+    background: rgba(74, 222, 128, 0.15);
+    color: var(--green);
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin: 16px 0;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+  }
+  th, td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  th {
+    background: rgba(29, 158, 117, 0.08);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  tr:last-child td { border-bottom: none; }
+  strong { color: var(--text); font-weight: 700; }
+  a { color: var(--accent); }
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 40px 24px 24px;
+  }
+  .deletion-header {
+    scroll-margin-top: 100px;
+  }
+  @media (max-width: 600px) {
+    h1 { font-size: 26px; }
+    h2 { font-size: 19px; }
+    .container { padding: 24px 16px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">🏃</div>
+      <div class="logo-text">Umweltlauf Trainer</div>
+    </div>
+    <div class="lang-switch">
+      <button id="btn-de" class="active" onclick="setLang('de')">DE</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DEUTSCH ==================== -->
+<div class="container" id="content-de">
+  <h1>Datenschutzerklärung</h1>
+  <p class="subtitle">Zuletzt aktualisiert: 14. April 2026 · Version 1.2.13</p>
+
+  <h2>1. Verantwortlicher</h2>
+  <p>Umweltlauf Trainer ist eine von einer Einzelperson entwickelte App zur privaten Erfassung von Kinder-Lauftrainings (Stoppuhr, Strecken-Archiv, Sportabzeichen-Auswertung). Es gibt keinen kommerziellen Betreiber und keinen zentralen Server, der Klardaten sehen kann.</p>
+  <p>Kontakt für Datenschutzanfragen: <strong>macyo.apps.contact.mk@proton.me</strong></p>
+
+  <h2>2. Grundsatz: Offline-First &amp; Lokal</h2>
+  <div class="card">
+    <p><span class="badge badge-green">✓ Kein Konto</span> <span class="badge badge-green">✓ Keine Cloud</span> <span class="badge badge-green">✓ Keine Werbung</span> <span class="badge badge-green">✓ Kein Tracking</span></p>
+    <p style="margin-top:12px;">Umweltlauf Trainer speichert <strong>alle Daten ausschließlich lokal auf Ihrem Gerät</strong>. Es werden keine Daten an uns, an Dritte oder an einen Cloud-Dienst gesendet — es sei denn, Sie aktivieren die optionale „Runner Friends"-Synchronisierung.</p>
+  </div>
+
+  <h2>3. Welche Daten werden gespeichert?</h2>
+  <p>Alle folgenden Daten werden <strong>nur lokal</strong> in einer SQLite-Datenbank auf Ihrem Gerät gespeichert:</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Datenkategorie</th><th>Beispiele</th><th>Zweck</th></tr></thead>
+      <tbody>
+        <tr><td>Läufer-Profil</td><td>Spitzname oder Vorname, Geburtsjahr, Geschlecht (Mädchen/Junge), Profilbild, Farbe</td><td>Identifikation &amp; Zuordnung von Trainings</td></tr>
+        <tr><td>Strecken</td><td>Name, Distanz in Metern, Rundenanzahl</td><td>Auswahl bei neuen Trainings</td></tr>
+        <tr><td>Trainings-Sessions</td><td>Datum, Strecke, teilnehmende Läufer</td><td>Trainings-Archiv</td></tr>
+        <tr><td>Zeiten</td><td>Gesamtzeit, Rundenzeiten, Splits, „Nicht beendet"-Markierungen</td><td>Leistungsdarstellung &amp; Trend-Diagramme</td></tr>
+        <tr><td>Sportabzeichen</td><td>Berechnete Kategorien (Gold/Silber/Bronze) anhand DOSB-Tabellen</td><td>Sportabzeichen-Auswertung</td></tr>
+        <tr><td>Papierkorb</td><td>Gelöschte Läufer, Strecken und Trainings (30 Tage)</td><td>Wiederherstellung versehentlich gelöschter Einträge</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Automatisch generierte Daten</h3>
+  <ul>
+    <li><strong>Geräte-ID:</strong> Eine zufällig generierte UUID zur Unterscheidung von Geräten bei der Synchronisierung. Nicht mit Ihrer Person oder Ihren Google-/Play-Store-Daten verknüpft.</li>
+    <li><strong>Zeitstempel:</strong> Erstellungs- und Änderungszeitpunkte jedes Datensatzes. Wird für die „Last Write Wins"-Konfliktauflösung beim Sync verwendet.</li>
+    <li><strong>UUIDs:</strong> Jeder Datensatz bekommt beim Anlegen eine zufällige UUID, damit er geräteübergreifend stabil bleibt.</li>
+  </ul>
+
+  <h2>4. Berechtigungen</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Berechtigung</th><th>Zweck</th><th>Wann?</th></tr></thead>
+      <tbody>
+        <tr><td>Internet</td><td>Ausschließlich für die optionale Runner-Friends-Synchronisierung über den Relay-Server</td><td>Nur wenn Sie einer Sync-Gruppe beigetreten sind</td></tr>
+        <tr><td>Foto-Auswahl</td><td>Profilbilder für Läufer aus der Galerie auswählen</td><td>Nur wenn Sie ein Profilbild setzen (System-Photo-Picker, kein direkter Galerie-Zugriff)</td></tr>
+        <tr><td>Dateizugriff</td><td>Backup-ZIP speichern und wieder importieren</td><td>Nur beim manuellen Backup/Restore</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Alle Berechtigungen werden <strong>erst bei Bedarf</strong> angefragt, niemals beim ersten Start. Die App hat <strong>keinen Zugriff auf Kontakte, Standort, Kalender, Mikrofon oder Kamera</strong>.</p>
+
+  <h2>5. Runner-Friends-Synchronisierung (optional)</h2>
+  <p>Die App bietet eine optionale Funktion, um Trainings zwischen mehreren Geräten einer Familie (z.B. Handy Mama + Handy Papa) zu synchronisieren. Diese Funktion ist <strong>standardmäßig deaktiviert</strong>.</p>
+
+  <div class="card">
+    <h3>Was passiert technisch?</h3>
+    <p>Alle Daten werden auf Ihrem Gerät <strong>Ende-zu-Ende verschlüsselt</strong>, bevor sie das Gerät verlassen (<strong>XSalsa20-Poly1305, 256-Bit-Schlüssel</strong>, libsodium SecretBox). Der Schlüssel wird beim Erstellen der Gruppe lokal generiert und verlässt Ihre Geräte nicht — er wird nur über einen 6-stelligen Einmal-Code an das zweite Gerät übertragen.</p>
+    <h3>Relay-Server</h3>
+    <p>Zur Übertragung wird ein privat betriebener Relay-Server auf <strong>Hetzner in Deutschland</strong> genutzt (Host: relayloki.macyo.de). Der Server sieht ausschließlich:</p>
+    <ul>
+      <li>Einen zufälligen Gruppen-Identifikator (8 Zeichen, keine Rückschlüsse auf Personen)</li>
+      <li>Verschlüsselte Datenblöcke, deren Inhalt er nicht entschlüsseln kann</li>
+      <li>Zeitstempel der Übertragung</li>
+      <li>Die IP-Adresse des aufrufenden Geräts (Standard-HTTP-Metadaten, werden nicht langfristig gespeichert)</li>
+    </ul>
+    <h3>Speicherdauer auf dem Relay</h3>
+    <p>Verschlüsselte Datenblöcke werden auf dem Server nur <strong>temporär</strong> gespeichert bis alle Gruppenmitglieder sie abgeholt haben, längstens jedoch <strong>7 Tage</strong>. Danach werden sie automatisch gelöscht.</p>
+    <h3>Was wird übertragen?</h3>
+    <p>Läufer-Profile (inkl. Profilbilder), Strecken, Trainings-Sessions, Rundenzeiten. Alles verschlüsselt, alles mit Ende-zu-Ende-Garantie.</p>
+    <h3>Wann?</h3>
+    <p>Nur wenn Sie in den App-Einstellungen unter „Runner Friends" eine Gruppe <strong>erstellt oder einer bestehenden beigetreten</strong> sind. Beim Beitritt wird der 6-stellige Code auf dem einladenden Gerät generiert und muss auf dem zweiten Gerät eingegeben werden.</p>
+    <h3>Standard</h3>
+    <p><strong>Deaktiviert</strong>. Ohne aktive Gruppe sendet die App <strong>keinerlei Daten</strong> ins Internet.</p>
+    <h3>Rechtsgrundlage</h3>
+    <p>Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Die Einwilligung ist durch die manuelle Aktivierung des Sync implizit gegeben.</p>
+    <h3>Deaktivierung</h3>
+    <p>Jederzeit über <strong>Einstellungen → Runner Friends → Gruppe verlassen</strong>. Die lokalen Daten bleiben dabei erhalten.</p>
+  </div>
+
+  <h2>6. Was wir NICHT tun</h2>
+  <div class="card">
+    <ul style="margin-left:16px;">
+      <li>Wir sammeln <strong>keine personenbezogenen Daten</strong> auf Servern, die wir einsehen können</li>
+      <li>Wir verwenden <strong>keine Analytics, kein Tracking, keine Werbung</strong></li>
+      <li>Wir senden <strong>keine Crash-Reports automatisch</strong></li>
+      <li>Es gibt <strong>kein Benutzerkonto</strong>, keine Registrierung, keine Anmeldung</li>
+      <li>Wir verkaufen oder teilen <strong>keine Daten</strong> an oder mit Dritten</li>
+      <li>Es wird <strong>kein Firebase, Google Analytics, Facebook SDK oder vergleichbarer Dienst</strong> verwendet</li>
+      <li>Keine Werbe-IDs, keine Attribution, kein Retargeting</li>
+      <li>Kein Standort-Tracking</li>
+      <li>Kein Zugriff auf andere Apps oder Dateien außerhalb der App-Sandbox</li>
+    </ul>
+  </div>
+
+  <h2>7. Kinder &amp; Familien (wichtig)</h2>
+  <div class="card">
+    <p>Umweltlauf Trainer richtet sich <strong>ausdrücklich auch an Kinder</strong> — die App wurde ursprünglich entwickelt, um das Training für das <strong>Deutsche Sportabzeichen</strong> in der Familie zu unterstützen.</p>
+    <h3>Wer gibt die Daten ein?</h3>
+    <p>Die Datenerfassung erfolgt <strong>durch einen Erwachsenen</strong> (Eltern oder Trainer), der die Stoppuhr bedient und die Ergebnisse speichert. Es gibt <strong>keinen direkten Kinder-Login und keine Kinder-Eingabemasken</strong>, die Daten über das Kind erfassen ohne Elternkontrolle.</p>
+    <h3>Welche Kinderdaten werden gespeichert?</h3>
+    <p>Spitzname oder Vorname, Geburtsjahr (nicht das vollständige Datum), Geschlecht und ein optionales Profilbild. Es werden <strong>keine Gesundheitsdaten, keine Adressen, keine Schuldaten, keine Kontaktdaten</strong> erfasst.</p>
+    <h3>Einverständnis der Erziehungsberechtigten</h3>
+    <p>Nach Art. 8 DSGVO ist die Einwilligung der Erziehungsberechtigten für Kinder unter 16 Jahren erforderlich. Da die App von Erziehungsberechtigten selbst installiert, eingerichtet und bedient wird, ist diese Einwilligung implizit gegeben. Die erfasste Datenmenge ist <strong>auf das für den Zweck (Trainings-Verlauf) notwendige Minimum</strong> beschränkt.</p>
+    <h3>Empfehlungen an Eltern</h3>
+    <ul>
+      <li>Nutzen Sie einen Spitznamen oder nur den Vornamen, keinen vollständigen Namen</li>
+      <li>Profilbilder sind optional — wenn Sie eins setzen, bleibt es auf Ihrem Gerät (oder bei aktivem Sync auf den Geräten, die Sie zur Gruppe hinzugefügt haben)</li>
+      <li>Nach dem Ende der Nutzung können Sie alle Daten über „Einstellungen → Alle Daten löschen" oder durch Deinstallation der App vollständig entfernen</li>
+    </ul>
+    <h3>COPPA (USA)</h3>
+    <p>Die App wird primär in Deutschland vertrieben. Für den Fall einer Nutzung aus den USA: es werden <strong>keine personenbezogenen Daten</strong> an Server gesendet, die wir einsehen können, und <strong>keine Daten an Dritte weitergegeben</strong>. Eine Registrierung oder Account-Erstellung existiert nicht.</p>
+  </div>
+
+  <h2>8. Backup &amp; Datenexport</h2>
+  <ul>
+    <li>Backups werden als ZIP-Datei <strong>lokal auf Ihrem Gerät</strong> gespeichert</li>
+    <li>Enthalten: Alle Läufer-Daten, Profilbilder, Strecken, Trainings, Rundenzeiten und die Datenbank</li>
+    <li>Sie entscheiden, wo Backups gespeichert werden (Download-Ordner, NAS, Cloud Ihrer Wahl)</li>
+    <li><strong>Hinweis:</strong> Backup-Dateien sind <strong>nicht verschlüsselt</strong>. Bewahren Sie sie an einem sicheren Ort auf, wenn sie Kinderdaten enthalten.</li>
+  </ul>
+
+  <h2>9. Datensicherheit</h2>
+  <ul>
+    <li><strong>Verschlüsselung beim Sync:</strong> XSalsa20-Poly1305 (256-Bit, NaCl SecretBox via libsodium)</li>
+    <li><strong>Lokale Speicherung:</strong> Im geschützten App-Verzeichnis auf Ihrem Gerät (nicht für andere Apps zugänglich, Android-Sandbox)</li>
+    <li><strong>Profilbilder:</strong> Lokal im App-Verzeichnis gespeichert, <strong>nicht in der Galerie sichtbar</strong>. Content-addressed per SHA256 (identische Bilder sind automatisch nur einmal gespeichert).</li>
+    <li><strong>Geräte-Schutz:</strong> Wir empfehlen die Verwendung einer Bildschirmsperre (PIN/Passcode/Biometrie) auf Geräten mit Kinderdaten.</li>
+    <li><strong>Keystore:</strong> Die App wird mit einem privaten Release-Keystore signiert; Updates werden durch Google Play auf Signaturidentität geprüft.</li>
+  </ul>
+
+  <h2>10. Ihre Rechte (DSGVO)</h2>
+  <p>Da alle Daten lokal auf Ihrem Gerät gespeichert werden, haben Sie die volle Kontrolle:</p>
+  <ul>
+    <li><strong>Auskunft &amp; Zugang:</strong> Alle Daten sind direkt in der App einsehbar (Läufer, Archiv, Trend)</li>
+    <li><strong>Datenportabilität:</strong> Export-Funktion als ZIP (Datenbank, Profilbilder)</li>
+    <li><strong>Löschung:</strong> Einzelne Einträge löschen (Papierkorb mit 30-Tage-Wiederherstellung) oder „Alle Daten löschen"</li>
+    <li><strong>Widerruf:</strong> Sync-Einwilligung jederzeit über „Gruppe verlassen" widerrufbar</li>
+    <li><strong>App deinstallieren:</strong> Entfernt alle App-Daten vom Gerät (externe Backups bleiben erhalten)</li>
+  </ul>
+
+  <h2 class="deletion-header" id="dataloeschung">11. Datenlöschung</h2>
+  <p>Sie können <strong>alle Ihre Daten jederzeit vollständig und unwiderruflich löschen</strong> — direkt in der App, ohne uns kontaktieren zu müssen:</p>
+  <div class="card-highlight">
+    <p style="font-size:18px;font-weight:700;">Einstellungen → Sicherung &amp; Wiederherstellung → Alle Daten löschen</p>
+    <p style="margin-top:12px;">Diese Funktion entfernt <strong>sofort und unwiderruflich</strong> alle gespeicherten Daten von Ihrem Gerät:</p>
+    <ul style="margin-left:16px;">
+      <li>Läufer-Profile und Profilbilder</li>
+      <li>Strecken</li>
+      <li>Trainings-Sessions und Rundenzeiten</li>
+      <li>Sportabzeichen-Auswertungen</li>
+      <li>Papierkorb und Synchronisierungs-Daten</li>
+    </ul>
+  </div>
+  <p><strong>Weitere Löschmöglichkeiten:</strong></p>
+  <ul>
+    <li>Einzelne Einträge können jederzeit in der App gelöscht werden (Papierkorb mit 30-Tage-Wiederherstellung)</li>
+    <li>Einzelne Läufer können mit allen zugehörigen Trainings gelöscht werden</li>
+    <li>Die App deinstallieren entfernt alle App-Daten vom Gerät</li>
+  </ul>
+  <p><strong>Hinweis:</strong> Extern gespeicherte Backups (z.B. auf NAS oder in Cloud) werden durch die Löschung in der App nicht erfasst und müssen manuell entfernt werden. Auf anderen synchronisierten Geräten bleiben die Daten ebenfalls erhalten, bis sie dort separat gelöscht werden. Verschlüsselte Datenblöcke auf dem Relay-Server laufen nach spätestens 7 Tagen automatisch ab.</p>
+
+  <h2>12. Änderungen</h2>
+  <p>Diese Datenschutzerklärung kann mit App-Updates aktualisiert werden. Wesentliche Änderungen werden in den Play-Store-Release-Notes kommuniziert. Das Datum der letzten Aktualisierung finden Sie oben auf dieser Seite.</p>
+
+  <h2>13. Kontakt</h2>
+  <p>Bei Fragen zum Datenschutz erreichen Sie uns unter: <strong>macyo.apps.contact.mk@proton.me</strong></p>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="container hidden" id="content-en">
+  <h1>Privacy Policy</h1>
+  <p class="subtitle">Last updated: April 14, 2026 · Version 1.2.13</p>
+
+  <h2>1. Data Controller</h2>
+  <p>Umweltlauf Trainer is an app developed by an individual for private logging of children's running training (stopwatch, track archive, German Sports Badge evaluation). There is no commercial operator and no central server that can read plaintext data.</p>
+  <p>Contact for privacy inquiries: <strong>macyo.apps.contact.mk@proton.me</strong></p>
+
+  <h2>2. Core Principle: Offline-First &amp; Local</h2>
+  <div class="card">
+    <p><span class="badge badge-green">✓ No account</span> <span class="badge badge-green">✓ No cloud</span> <span class="badge badge-green">✓ No ads</span> <span class="badge badge-green">✓ No tracking</span></p>
+    <p style="margin-top:12px;">Umweltlauf Trainer stores <strong>all data exclusively on your device</strong>. No data is sent to us, to third parties, or to any cloud service — unless you enable the optional "Runner Friends" sync feature.</p>
+  </div>
+
+  <h2>3. What Data Is Stored?</h2>
+  <p>All of the following is stored <strong>only locally</strong> in a SQLite database on your device:</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Data Category</th><th>Examples</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Runner Profile</td><td>Nickname or first name, birth year, gender (girl/boy), profile picture, color</td><td>Identification &amp; attribution of training sessions</td></tr>
+        <tr><td>Tracks</td><td>Name, distance in meters, number of laps</td><td>Selection when starting a training</td></tr>
+        <tr><td>Training Sessions</td><td>Date, track, participating runners</td><td>Training archive</td></tr>
+        <tr><td>Times</td><td>Total time, lap times, splits, "did not finish" markers</td><td>Performance display &amp; trend charts</td></tr>
+        <tr><td>Sports Badge</td><td>Calculated categories (gold/silver/bronze) based on DOSB tables</td><td>Sports badge evaluation</td></tr>
+        <tr><td>Trash</td><td>Deleted runners, tracks and trainings (30 days)</td><td>Recovery of accidentally deleted entries</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Automatically Generated Data</h3>
+  <ul>
+    <li><strong>Device ID:</strong> A randomly generated UUID to distinguish devices during sync. Not linked to your identity or your Google/Play Store data.</li>
+    <li><strong>Timestamps:</strong> Creation and modification timestamps of each record. Used for "Last Write Wins" conflict resolution during sync.</li>
+    <li><strong>UUIDs:</strong> Each record gets a random UUID on creation so it remains stable across devices.</li>
+  </ul>
+
+  <h2>4. Permissions</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Permission</th><th>Purpose</th><th>When?</th></tr></thead>
+      <tbody>
+        <tr><td>Internet</td><td>Only for the optional Runner Friends sync via the relay server</td><td>Only when you have joined a sync group</td></tr>
+        <tr><td>Photo picker</td><td>Select profile pictures from the gallery</td><td>Only when you set a profile picture (system photo picker, no direct gallery access)</td></tr>
+        <tr><td>File access</td><td>Save and re-import backup ZIP files</td><td>Only during manual backup/restore</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>All permissions are <strong>requested only when needed</strong>, never on first launch. The app has <strong>no access to contacts, location, calendar, microphone, or camera</strong>.</p>
+
+  <h2>5. Runner Friends Sync (Optional)</h2>
+  <p>The app offers an optional feature to sync trainings between multiple devices in a family (e.g. mom's phone + dad's phone). This feature is <strong>disabled by default</strong>.</p>
+
+  <div class="card">
+    <h3>What happens technically?</h3>
+    <p>All data is <strong>end-to-end encrypted</strong> on your device before it leaves the device (<strong>XSalsa20-Poly1305, 256-bit key</strong>, libsodium SecretBox). The key is generated locally when the group is created and never leaves your devices — it is only transferred to the second device via a 6-digit one-time code.</p>
+    <h3>Relay Server</h3>
+    <p>A privately operated relay server at <strong>Hetzner in Germany</strong> (host: relayloki.macyo.de) is used for transmission. The server only sees:</p>
+    <ul>
+      <li>A random group identifier (8 characters, no link to individuals)</li>
+      <li>Encrypted data blobs whose contents it cannot decrypt</li>
+      <li>Transmission timestamps</li>
+      <li>The IP address of the requesting device (standard HTTP metadata, not retained long-term)</li>
+    </ul>
+    <h3>Retention on the relay</h3>
+    <p>Encrypted data blobs are <strong>stored only temporarily</strong> on the server until all group members have retrieved them, but at most <strong>7 days</strong>. Afterwards they are automatically deleted.</p>
+    <h3>What is transmitted?</h3>
+    <p>Runner profiles (including profile pictures), tracks, training sessions, lap times. All encrypted, all with end-to-end guarantee.</p>
+    <h3>When?</h3>
+    <p>Only when you have <strong>created or joined a group</strong> under "Runner Friends" in the app settings. When joining, a 6-digit code is generated on the inviting device and must be entered on the second device.</p>
+    <h3>Default</h3>
+    <p><strong>Disabled</strong>. Without an active group, the app sends <strong>no data at all</strong> to the internet.</p>
+    <h3>Legal basis</h3>
+    <p>Consent (Art. 6(1)(a) GDPR). Consent is implicitly given by manually activating sync.</p>
+    <h3>Deactivation</h3>
+    <p>At any time via <strong>Settings → Runner Friends → Leave Group</strong>. Local data is preserved.</p>
+  </div>
+
+  <h2>6. What We Do NOT Do</h2>
+  <div class="card">
+    <ul style="margin-left:16px;">
+      <li>We collect <strong>no personal data</strong> on servers we can access</li>
+      <li>We use <strong>no analytics, no tracking, no advertising</strong></li>
+      <li>We <strong>do not send crash reports automatically</strong></li>
+      <li>There is <strong>no user account</strong>, no registration, no login</li>
+      <li>We do <strong>not sell or share any data</strong> with third parties</li>
+      <li><strong>No Firebase, Google Analytics, Facebook SDK, or comparable service</strong> is used</li>
+      <li>No advertising IDs, no attribution, no retargeting</li>
+      <li>No location tracking</li>
+      <li>No access to other apps or files outside the app sandbox</li>
+    </ul>
+  </div>
+
+  <h2>7. Children &amp; Families (Important)</h2>
+  <div class="card">
+    <p>Umweltlauf Trainer is <strong>explicitly also aimed at children</strong> — the app was originally built to support training for the <strong>German Sports Badge (Deutsches Sportabzeichen)</strong> within a family.</p>
+    <h3>Who enters the data?</h3>
+    <p>Data entry is done <strong>by an adult</strong> (parent or coach) who operates the stopwatch and saves the results. There is <strong>no direct child login and no child-facing input form</strong> that collects data about the child without parental control.</p>
+    <h3>What child data is stored?</h3>
+    <p>Nickname or first name, birth year (not the full date), gender, and an optional profile picture. <strong>No health data, no addresses, no school data, no contact details</strong> are collected.</p>
+    <h3>Parental consent</h3>
+    <p>Under Art. 8 GDPR, parental consent is required for children under 16. Since the app is installed, set up, and operated by parents themselves, this consent is implicitly given. The data collected is limited to the <strong>minimum necessary for the purpose</strong> (training history).</p>
+    <h3>Recommendations for parents</h3>
+    <ul>
+      <li>Use a nickname or just the first name, not a full name</li>
+      <li>Profile pictures are optional — if you set one, it stays on your device (or on devices you have added to your sync group)</li>
+      <li>After ending use, you can remove all data via "Settings → Delete All Data" or by uninstalling the app</li>
+    </ul>
+    <h3>COPPA (USA)</h3>
+    <p>The app is primarily distributed in Germany. For usage from the USA: <strong>no personal data</strong> is sent to servers we can access, and <strong>no data is shared with third parties</strong>. There is no registration or account creation.</p>
+  </div>
+
+  <h2>8. Backup &amp; Data Export</h2>
+  <ul>
+    <li>Backups are saved as ZIP files <strong>locally on your device</strong></li>
+    <li>Contains: All runner data, profile pictures, tracks, trainings, lap times, and the database</li>
+    <li>You decide where backups are stored (downloads folder, NAS, cloud of your choice)</li>
+    <li><strong>Note:</strong> Backup files are <strong>not encrypted</strong>. Store them in a safe place if they contain child data.</li>
+  </ul>
+
+  <h2>9. Data Security</h2>
+  <ul>
+    <li><strong>Sync encryption:</strong> XSalsa20-Poly1305 (256-bit, NaCl SecretBox via libsodium)</li>
+    <li><strong>Local storage:</strong> In the protected app directory on your device (not accessible to other apps, Android sandbox)</li>
+    <li><strong>Profile pictures:</strong> Stored locally in the app directory, <strong>not visible in the gallery</strong>. Content-addressed per SHA256 (identical images are automatically stored only once).</li>
+    <li><strong>Device protection:</strong> We recommend using a screen lock (PIN/passcode/biometrics) on devices containing child data.</li>
+    <li><strong>Keystore:</strong> The app is signed with a private release keystore; updates are verified by Google Play for signature identity.</li>
+  </ul>
+
+  <h2>10. Your Rights (GDPR)</h2>
+  <p>Since all data is stored locally on your device, you have full control:</p>
+  <ul>
+    <li><strong>Access:</strong> All data is directly viewable in the app (runners, archive, trend)</li>
+    <li><strong>Data portability:</strong> Export function as ZIP (database, profile pictures)</li>
+    <li><strong>Deletion:</strong> Delete individual entries (trash with 30-day recovery) or "Delete all data"</li>
+    <li><strong>Withdrawal:</strong> Sync consent can be revoked at any time via "Leave Group"</li>
+    <li><strong>Uninstall:</strong> Removes all app data from the device (external backups remain)</li>
+  </ul>
+
+  <h2 class="deletion-header" id="data-deletion">11. Data Deletion</h2>
+  <p>You can <strong>delete all your data at any time, completely and irreversibly</strong> — directly in the app, without contacting us:</p>
+  <div class="card-highlight">
+    <p style="font-size:18px;font-weight:700;">Settings → Backup &amp; Restore → Delete All Data</p>
+    <p style="margin-top:12px;">This function <strong>immediately and irreversibly</strong> removes all stored data from your device:</p>
+    <ul style="margin-left:16px;">
+      <li>Runner profiles and profile pictures</li>
+      <li>Tracks</li>
+      <li>Training sessions and lap times</li>
+      <li>Sports badge evaluations</li>
+      <li>Trash and sync data</li>
+    </ul>
+  </div>
+  <p><strong>Additional deletion options:</strong></p>
+  <ul>
+    <li>Individual entries can be deleted at any time in the app (trash with 30-day recovery)</li>
+    <li>Individual runners can be deleted with all associated trainings</li>
+    <li>Uninstalling the app removes all app data from the device</li>
+  </ul>
+  <p><strong>Note:</strong> Externally stored backups (e.g., on NAS or in cloud) are not affected by in-app deletion and must be removed manually. Data on other synced devices also remains until separately deleted there. Encrypted data blobs on the relay server expire automatically after at most 7 days.</p>
+
+  <h2>12. Changes</h2>
+  <p>This privacy policy may be updated with app releases. Significant changes will be communicated in the Play Store release notes. The date of the last update can be found at the top of this page.</p>
+
+  <h2>13. Contact</h2>
+  <p>For privacy-related questions, contact us at: <strong>macyo.apps.contact.mk@proton.me</strong></p>
+</div>
+
+<div class="footer">
+  © 2026 Umweltlauf Trainer · macstacker.com
+</div>
+
+<script>
+function setLang(lang) {
+  document.getElementById('content-de').classList.toggle('hidden', lang !== 'de');
+  document.getElementById('content-en').classList.toggle('hidden', lang !== 'en');
+  document.getElementById('btn-de').classList.toggle('active', lang === 'de');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.documentElement.lang = lang;
+}
+</script>
+</body>
+</html>
